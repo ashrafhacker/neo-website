@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neo Travel — Discover the World in Luxury</title>
+  <meta name="description" content="Neo Travel Agency — Best prices guaranteed. Compare from 6+ travel agencies, book with exclusive membership discounts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ═══════════════ NAVBAR ════ -->
+<nav class="navbar" id="navbar">
+  <div class="nav-brand" onclick="scrollToSection('home')">
+    <span class="nav-logo">✈</span>
+    <span class="nav-name">Neo<span class="accent">Travel</span></span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home" class="nav-link active">Home</a></li>
+    <li><a href="#destinations" class="nav-link">Destinations</a></li>
+    <li><a href="#membership-section" class="nav-link">Membership</a></li>
+    <li><a href="#about" class="nav-link">About</a></li>
+    <li><a href="#testimonials" class="nav-link">Reviews</a></li>
+    <li><a href="#contact" class="nav-link">Contact</a></li>
+  </ul>
+  <div class="nav-actions" id="navActions">
+    <button class="btn-outline" id="loginBtn" onclick="openModal('authModal')">Login</button>
+    <button class="btn-primary" onclick="scrollToSection('destinations')">Book Now</button>
+  </div>
+  <div class="nav-user hidden" id="navUser">
+    <div class="nav-membership-badge" id="navMemberBadge"></div>
+    <div class="user-avatar" id="userAvatarBtn" onclick="toggleUserMenu()">
+      <span id="userInitial">U</span>
+    </div>
+    <div class="user-menu hidden" id="userMenu">
+      <div class="user-menu-header">
+        <div id="umName" class="um-name"></div>
+        <div id="umEmail" class="um-email"></div>
+        <div id="umMembership" class="um-membership"></div>
+      </div>
+      <div class="user-menu-items">
+        <button onclick="openMyBookings()">📋 My Bookings</button>
+        <button onclick="openMembershipModal()">👑 Upgrade Plan</button>
+        <button onclick="openAdminModal()">🛠️ Admin Dashboard</button>
+        <button onclick="logoutUser()" class="logout-btn">🚪 Logout</button>
+      </div>
+    </div>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════════ HERO ═════ -->
+<section class="hero" id="home">
+  <div class="hero-bg">
+    <div class="hero-blob blob-1"></div>
+    <div class="hero-blob blob-2"></div>
+    <div class="hero-blob blob-3"></div>
+    <div class="particles" id="particles"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">🌟 #1 Rated Travel Agency · Best Price Guarantee</div>
+    <h1 class="hero-title">Discover the World<br/><span class="gradient-text">In Pure Luxury</span></h1>
+    <p class="hero-subtitle">Compare prices from MakeMyTrip, Goibibo, Yatra & 5 more agencies. We guarantee the best deal — always.</p>
+    <div class="hero-search">
+      <div class="search-box">
+        <span class="search-icon">📍</span>
+        <input type="text" id="heroSearch" placeholder="Where do you want to go?" oninput="liveSearch(this.value)" />
+        <button class="search-btn" onclick="performSearch()">Search</button>
+      </div>
+    </div>
+    <div class="hero-price-tag">
+      <span class="live-dot"></span>
+      <span>Live prices from 6 agencies · Updated every 5 minutes</span>
+    </div>
+    <div class="hero-stats" id="heroStats">
+      <div class="stat-item"><span class="stat-num" data-target="50">0</span><span>+</span><span class="stat-label">Destinations</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><span class="stat-num" data-target="15000">0</span><span>+</span><span class="stat-label">Happy Travelers</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><span class="stat-num" data-target="6">0</span><span></span><span class="stat-label">Partner Agencies</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat-item"><span class="stat-num" data-target="98">0</span><span>%</span><span class="stat-label">Satisfaction</span></div>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="scrollToSection('destinations')">
+    <div class="scroll-arrow"></div>
+    <span>Explore Destinations</span>
+  </div>
+</section>
+
+<!-- ════════ AGENCY PARTNER STRIP ════ -->
+<div class="agency-strip">
+  <div class="agency-strip-label">🤝 Comparing prices from:</div>
+  <div class="agency-logos">
+    <div class="agency-logo-item" style="color:#e8475f">✈️ MakeMyTrip</div>
+    <div class="agency-logo-item" style="color:#3b82f6">🌐 Goibibo</div>
+    <div class="agency-logo-item" style="color:#f97316">🗺️ Yatra</div>
+    <div class="agency-logo-item" style="color:#8b5cf6">🛫 EaseMyTrip</div>
+    <div class="agency-logo-item" style="color:#10b981">💼 Cleartrip</div>
+    <div class="agency-logo-item" style="color:#ec4899">🎯 Ixigo</div>
+  </div>
+  <button class="sync-all-btn" id="syncAllBtn" onclick="syncAllPrices()">
+    <span class="sync-icon">🔄</span> Sync Live Prices
+  </button>
+</div>
+
+<!-- ════════ DESTINATIONS ═══ -->
+<section class="categories-section" id="destinations">
+  <div class="section-header">
+    <div class="section-badge">🌍 Explore</div>
+    <h2 class="section-title">Find Your Perfect Escape</h2>
+    <p class="section-sub">Compare live prices across 6+ agencies — we always guarantee the best deal</p>
+  </div>
+  <div class="category-tabs" id="categoryTabs">
+    <button class="cat-tab active" onclick="filterCategory('All',this)">🌐 All</button>
+    <button class="cat-tab" onclick="filterCategory('Beach',this)">🏖️ Beach</button>
+    <button class="cat-tab" onclick="filterCategory('City',this)">🏙️ City</button>
+    <button class="cat-tab" onclick="filterCategory('Mountain',this)">🏔️ Mountain</button>
+    <button class="cat-tab" onclick="filterCategory('Adventure',this)">🧗 Adventure</button>
+    <button class="cat-tab" onclick="filterCategory('Cultural',this)">🏛️ Cultural</button>
+  </div>
+  <div class="dest-grid" id="destGrid">
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+  </div>
+  <div class="load-more-wrap">
+    <button class="btn-ghost" id="loadMoreBtn" onclick="loadMore()">Load More Destinations ↓</button>
+  </div>
+</section>
+
+<!-- ════════ MEMBERSHIP ══════ -->
+<section class="membership-section" id="membership-section">
+  <div class="section-header">
+    <div class="section-badge">👑 Premium Plans</div>
+    <h2 class="section-title">Unlock Exclusive <span class="gradient-text">Member Benefits</span></h2>
+    <p class="section-sub">Get up to 30% off every booking, VIP support, free airport transfers & more</p>
+  </div>
+  <div class="plans-grid">
+    <!-- Silver -->
+    <div class="plan-card plan-silver">
+      <div class="plan-header">
+        <div class="plan-icon">🥈</div>
+        <div class="plan-name">Silver</div>
+        <div class="plan-price">₹2,999<span>/year</span></div>
+        <div class="plan-desc">Perfect for occasional travelers</div>
+      </div>
+      <ul class="plan-perks">
+        <li>✅ 10% off all bookings</li>
+        <li>✅ Priority customer support</li>
+        <li>✅ Early access to deals</li>
+        <li>✅ Monthly travel newsletter</li>
+        <li class="dim">❌ Airport transfers</li>
+        <li class="dim">❌ VIP lounge access</li>
+      </ul>
+      <button class="plan-btn plan-btn-silver" onclick="purchaseMembership('silver')">Get Silver →</button>
+    </div>
+    <!-- Gold (popular) -->
+    <div class="plan-card plan-gold popular">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="plan-header">
+        <div class="plan-icon">🥇</div>
+        <div class="plan-name">Gold</div>
+        <div class="plan-price">₹5,999<span>/year</span></div>
+        <div class="plan-desc">Best for frequent travelers</div>
+      </div>
+      <ul class="plan-perks">
+        <li>✅ 20% off all bookings</li>
+        <li>✅ 24/7 VIP support</li>
+        <li>✅ Free airport transfers</li>
+        <li>✅ Gold lounge access</li>
+        <li>✅ Free travel insurance</li>
+        <li class="dim">❌ Dedicated agent</li>
+      </ul>
+      <button class="plan-btn plan-btn-gold" onclick="purchaseMembership('gold')">Get Gold →</button>
+    </div>
+    <!-- Platinum -->
+    <div class="plan-card plan-platinum">
+      <div class="plan-header">
+        <div class="plan-icon">💎</div>
+        <div class="plan-name">Platinum</div>
+        <div class="plan-price">₹9,999<span>/year</span></div>
+        <div class="plan-desc">Ultimate luxury experience</div>
+      </div>
+      <ul class="plan-perks">
+        <li>✅ 30% off all bookings</li>
+        <li>✅ Dedicated travel agent</li>
+        <li>✅ Free travel insurance</li>
+        <li>✅ VIP lounge & upgrades</li>
+        <li>✅ Free cancellations</li>
+        <li>✅ 24/7 concierge service</li>
+      </ul>
+      <button class="plan-btn plan-btn-platinum" onclick="purchaseMembership('platinum')">Get Platinum →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ ABOUT ═══════════ -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-image-wrap">
+      <div class="about-img-1"><img src="https://images.unsplash.com/photo-1488085061387-422e29b40080?w=600" alt="Travel" loading="lazy"/></div>
+      <div class="about-img-2"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400" alt="Mountains" loading="lazy"/></div>
+      <div class="about-badge-float"><span class="float-num">12+</span><span class="float-label">Years of Excellence</span></div>
+    </div>
+    <div class="about-content">
+      <div class="section-badge">✨ About Neo Travel</div>
+      <h2 class="section-title" style="text-align:left">We Craft Journeys<br/><span class="gradient-text">Beyond Ordinary</span></h2>
+      <p class="about-text">At Neo Travel, every journey is a masterpiece. Founded in 2012, we've been creating extraordinary travel experiences for over 15,000 happy travelers across 50+ destinations worldwide.</p>
+      <p class="about-text">Our proprietary price engine scans MakeMyTrip, Goibibo, Yatra, EaseMyTrip, Cleartrip and Ixigo in real-time — ensuring you always get the absolute best deal.</p>
+      <div class="about-features">
+        <div class="feature-item"><span class="feature-icon">🏆</span><div><h4>Award Winning</h4><p>Best Travel Agency India 2023</p></div></div>
+        <div class="feature-item"><span class="feature-icon">🔒</span><div><h4>100% Secure</h4><p>PCI-DSS compliant payments</p></div></div>
+        <div class="feature-item"><span class="feature-icon">📞</span><div><h4>24/7 Support</h4><p>Always here when you need us</p></div></div>
+        <div class="feature-item"><span class="feature-icon">💎</span><div><h4>Best Price</h4><p>We beat any competitor price</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ TESTIMONIALS ════ -->
+<section class="testimonials-section" id="testimonials">
+  <div class="section-header">
+    <div class="section-badge">💬 Reviews</div>
+    <h2 class="section-title">What Travelers Say</h2>
+    <p class="section-sub">Real experiences from verified Neo Travel customers</p>
+  </div>
+  <div class="testimonials-track" id="testimonialsTrack"></div>
+  <div class="testimonial-dots" id="testimonialDots"></div>
+</section>
+
+<!-- ════════ CONTACT ═════════ -->
+<section class="contact-section" id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-badge">📬 Get In Touch</div>
+      <h2 class="section-title" style="text-align:left">Let's Plan Your<br/><span class="gradient-text">Dream Trip</span></h2>
+      <p class="about-text">Have questions? Our travel experts reply within 2 hours.</p>
+      <div class="contact-details">
+        <div class="contact-item"><span class="contact-icon">📍</span><div><h4>Visit Us</h4><p>42 Travel Tower, Connaught Place, New Delhi - 110001</p></div></div>
+        <div class="contact-item"><span class="contact-icon">📞</span><div><h4>Call Us</h4><p>+91 98765 43210</p></div></div>
+        <div class="contact-item"><span class="contact-icon">✉️</span><div><h4>Email Us</h4><p>hello@neotravel.in</p></div></div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <form class="contact-form" onsubmit="sendQuery(event)">
+        <h3>Quick Inquiry</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="cName" placeholder="Your name" required /></div>
+          <div class="form-group"><label>Email</label><input type="email" id="cEmail" placeholder="your@email.com" required /></div>
+        </div>
+        <div class="form-group"><label>Destination</label><input type="text" id="cDest" placeholder="e.g. Maldives, Paris..." /></div>
+        <div class="form-group"><label>Message</label><textarea id="cMsg" rows="4" placeholder="Tell us about your dream trip..."></textarea></div>
+        <button type="submit" class="btn-primary full-width">Send Message 🚀</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-brand" style="margin-bottom:1rem"><span class="nav-logo">✈</span><span class="nav-name">Neo<span class="accent">Travel</span></span></div>
+      <p>Best prices guaranteed. We compare 6+ travel agencies so you don't have to.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn">📘</a><a href="#" class="social-btn">📸</a><a href="#" class="social-btn">🐦</a><a href="#" class="social-btn">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Destinations</h4><ul><li><a href="#">Maldives</a></li><li><a href="#">Dubai</a></li><li><a href="#">Paris</a></li><li><a href="#">Bali</a></li><li><a href="#">Tokyo</a></li></ul></div>
+    <div class="footer-col"><h4>Company</h4><ul><li><a href="#">About Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Blog</a></li><li><a href="#">Press</a></li><li><a href="#">Contact</a></li></ul></div>
+    <div class="footer-col"><h4>Support</h4><ul><li><a href="#">FAQ</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cancellation</a></li><li><a href="#">Insurance</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Neo Travel Agency · Made with ❤️ in India · All rights reserved</p></div>
+</footer>
+
+<!-- ═══════ MODALS ═══════════ -->
+
+<!-- Auth Modal (Login / Register) -->
+<div class="modal-overlay" id="authModal" onclick="closeModal('authModal')">
+  <div class="modal-box modal-sm" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="loginTab" onclick="switchAuthTab('login')">Login</button>
+      <button class="auth-tab" id="registerTab" onclick="switchAuthTab('register')">Register</button>
+    </div>
+    <!-- Login Form -->
+    <div id="loginForm">
+      <div class="auth-header"><div class="auth-icon">✈️</div><h3>Welcome Back!</h3><p>Login to access your bookings and member discounts</p></div>
+      <form onsubmit="doLogin(event)">
+        <div class="form-group"><label>Email</label><input type="email" id="liEmail" placeholder="your@email.com" required /></div>
+        <div class="form-group"><label>Password</label><div class="pwd-wrap"><input type="password" id="liPwd" placeholder="Your password" required /><button type="button" class="pwd-toggle" onclick="togglePwd('liPwd',this)">👁</button></div></div>
+        <button type="submit" class="btn-primary full-width" id="loginSubmitBtn">Login →</button>
+      </form>
+      <p class="auth-switch">Don't have an account? <a href="#" onclick="switchAuthTab('register')">Register free</a></p>
+    </div>
+    <!-- Register Form -->
+    <div id="registerForm" class="hidden">
+      <div class="auth-header"><div class="auth-icon">🌍</div><h3>Join Neo Travel</h3><p>Create your account and start exploring the world</p></div>
+      <form onsubmit="doRegister(event)">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name</label><input type="text" id="regName" placeholder="John Doe" required /></div>
+          <div class="form-group"><label>Phone</label><input type="tel" id="regPhone" placeholder="+91 98765..." /></div>
+        </div>
+        <div class="form-group"><label>Email</label><input type="email" id="regEmail" placeholder="your@email.com" required /></div>
+        <div class="form-group"><label>Password</label><div class="pwd-wrap"><input type="password" id="regPwd" placeholder="Min 6 characters" required minlength="6" /><button type="button" class="pwd-toggle" onclick="togglePwd('regPwd',this)">👁</button></div></div>
+        <button type="submit" class="btn-primary full-width" id="registerSubmitBtn">Create Account →</button>
+      </form>
+      <p class="auth-switch">Already have an account? <a href="#" onclick="switchAuthTab('login')">Login here</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- Destination Detail Modal -->
+<div class="modal-overlay" id="destModal" onclick="closeModal('destModal')">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('destModal')">✕</button>
+    <div id="destModalContent"></div>
+  </div>
+</div>
+
+<!-- Payment / Booking Modal -->
+<div class="modal-overlay" id="paymentModal" onclick="closeModal('paymentModal')">
+  <div class="modal-box modal-wide" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
+    <div id="paymentModalContent"></div>
+  </div>
+</div>
+
+<!-- Membership Payment Modal -->
+<div class="modal-overlay" id="membershipModal" onclick="closeModal('membershipModal')">
+  <div class="modal-box modal-wide" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('membershipModal')">✕</button>
+    <div id="membershipModalContent"></div>
+  </div>
+</div>
+
+<!-- My Bookings Modal -->
+<div class="modal-overlay" id="myBookingsModal" onclick="closeModal('myBookingsModal')">
+  <div class="modal-box modal-wide" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('myBookingsModal')">✕</button>
+    <div id="myBookingsContent"></div>
+  </div>
+</div>
+
+<!-- Admin Modal -->
+<div class="modal-overlay" id="adminModal" onclick="closeModal('adminModal')">
+  <div class="modal-box modal-wide" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal('adminModal')">✕</button>
+    <div class="admin-panel">
+      <h2>🛠️ Admin Dashboard</h2>
+      <div class="admin-tabs">
+        <button class="admin-tab active" onclick="showAdminTab('add',this)">➕ Add Destination</button>
+        <button class="admin-tab" onclick="showAdminTab('bookings',this)">📋 Bookings</button>
+        <button class="admin-tab" onclick="showAdminTab('prices',this)">💹 Price Engine</button>
+      </div>
+      <div id="adminTabContent"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Booking Success Modal -->
+<div class="modal-overlay" id="successModal" onclick="closeModal('successModal')">
+  <div class="modal-box modal-sm" onclick="event.stopPropagation()">
+    <div id="successContent"></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Back to Top -->
+<button class="back-top" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script src="app.js"></script>
+</body>
+</html>
